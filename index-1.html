@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نام شما — برنامه‌نویس و توسعه‌دهنده نرم‌افزار</title>
+<meta name="description" content="پورتفولیو و رزومه آنلاین — پروژه‌ها، مهارت‌ها و راه‌های ارتباطی">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- پس‌زمینه متحرک: مدارهای شیشه‌ای شناور -->
+<div class="bg-orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- نویگیشن شناور شیشه‌ای -->
+<nav class="navbar glass" id="navbar">
+  <a href="#hero" class="nav-logo">&lt;<span id="navName">شما</span>/&gt;</a>
+  <button class="nav-toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">درباره من</a></li>
+    <li><a href="#skills">مهارت‌ها</a></li>
+    <li><a href="#projects">پروژه‌ها</a></li>
+    <li><a href="#contact">تماس</a></li>
+  </ul>
+</nav>
+
+<!-- ============ هیرو ============ -->
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="eyebrow reveal">سلام، من</p>
+    <h1 class="hero-name reveal" id="heroName">نام و نام خانوادگی</h1>
+
+    <div class="terminal glass reveal" id="terminal">
+      <div class="terminal-bar">
+        <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        <span class="terminal-title">whoami.sh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="prompt">$</span>
+        <span id="typedRole" class="typed"></span><span class="cursor">|</span>
+      </div>
+    </div>
+
+    <p class="hero-desc reveal">
+      برنامه‌نویسی که علاقه‌مند به ساختن محصولات تمیز، سریع و کاربردیه.
+      این‌جا مجموعه‌ای از پروژه‌ها و مهارت‌های منه — این متن رو در
+      <code>script.js</code> بخش <code>siteData.hero</code> ویرایش کن.
+    </p>
+
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-primary">دیدن پروژه‌ها</a>
+      <a href="#contact" class="btn btn-ghost">ارتباط با من</a>
+      <a href="./assets/resume.pdf" class="btn btn-ghost" id="resumeBtn">دانلود رزومه</a>
+    </div>
+
+    <div class="hero-socials reveal" id="heroSocials"></div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="اسکرول به پایین">
+    <span></span>
+  </a>
+</header>
+
+<!-- ============ درباره من ============ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <p class="eyebrow reveal">درباره من</p>
+    <div class="about-grid">
+      <div class="about-photo glass reveal">
+        <img src="./assets/profile-placeholder.svg" alt="عکس پروفایل" id="profileImg" onerror="this.src='./assets/profile-placeholder.svg'">
+      </div>
+      <div class="about-text reveal">
+        <p id="aboutText">
+          چند خط درباره خودت بنویس: از کجا شروع کردی، به چی علاقه داری، روی چه نوع پروژه‌هایی کار می‌کنی
+          و چی تو رو از بقیه متمایز می‌کنه. این متن رو در <code>script.js</code> ویرایش کن.
+        </p>
+        <div class="about-stats" id="aboutStats"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ مهارت‌ها ============ -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <p class="eyebrow reveal">پشته فنی</p>
+    <h2 class="section-title reveal">با این ابزارها کار می‌کنم</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ پروژه‌ها ============ -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <p class="eyebrow reveal">نمونه‌کارها</p>
+    <h2 class="section-title reveal">پروژه‌هایی که ساختم</h2>
+    <p class="section-sub reveal">
+      برای افزودن پروژه جدید، فایل عکس/ویدیو رو در پوشه <code>assets/projects</code> بذار
+      و یک آیتم به آرایه <code>siteData.projects</code> در <code>script.js</code> اضافه کن.
+    </p>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ تماس ============ -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="contact-card glass reveal">
+      <p class="eyebrow">بریم سراغ کار</p>
+      <h2 class="section-title">برای همکاری در تماس باشیم</h2>
+      <p class="section-sub" id="contactText">
+        اگه پروژه‌ای داری یا می‌خوای همکاری کنیم، خوشحال میشم بشنوم.
+      </p>
+      <div class="contact-actions" id="contactActions"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© <span id="year"></span> <span id="footerName">نام شما</span> — ساخته‌شده با HTML, CSS و JS</p>
+</footer>
+
+<!-- مودال نمایش تمام‌صفحه پروژه -->
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-content glass" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="بستن">✕</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
